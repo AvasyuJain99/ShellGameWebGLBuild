@@ -100,7 +100,7 @@
         </div>
       </div>
       <button id="unity-fullscreen-button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">&#x26F6;</button>
-      <div id="ios-fs-toast">Tip: Tap Share &rarr; Add to Home Screen for fullscreen</div>
+      <div id="ios-fs-toast">iPhone Safari blocks web fullscreen &mdash; tap Share &rarr; Add to Home Screen</div>
     </div>
     <script src="Build/ShellGameWebGLBuild.loader.js"></script>
     <script>
@@ -135,13 +135,18 @@
             if (!iosToast) return;
             iosToast.style.display = "block";
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { iosToast.style.display = "none"; }, 3000);
+            toastTimer = setTimeout(() => { iosToast.style.display = "none"; }, 4500);
           };
 
           fullscreenButton.onclick = () => {
             if (document.fullscreenElement || document.webkitFullscreenElement) {
               if (document.exitFullscreen) document.exitFullscreen();
               else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+              return;
+            }
+            var canNativeFs = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+            if (!canNativeFs) {
+              showIosTip();
               return;
             }
             var req = null;
